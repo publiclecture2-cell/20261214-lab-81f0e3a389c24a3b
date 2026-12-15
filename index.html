@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네일보</title>
+  <style>
+/* 부크크 명조 © (주)부크크 · https://noonnu.cc/font_page/1084 */
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #181b1a;
+  --muted: #505853;
+  --line: #dfe3df;
+  --accent: #2c6149;
+  --wash: #edf3eb;
+  --font: BookkMyungjo, "Noto Serif KR", "Noto Serif CJK KR", Batang, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.7 var(--font); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 2 * clamp(1rem, 4vw, 3.5rem), 76rem); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.brand { padding-block: 1rem; color: var(--ink); font: 700 clamp(1.85rem, 3vw, 2.6rem)/1.05 var(--font); letter-spacing: -.075em; text-decoration: none; }
+.masthead nav { display: flex; gap: .3rem 1.25rem; flex-wrap: wrap; font-size: .85rem; font-weight: 700; }
+.masthead nav a { color: var(--accent); padding-block: .45rem; }
+main { padding-block: clamp(1.65rem, 4vw, 3.4rem) 4rem; }
+.feature, .article-header, .cover { max-width: 54rem; margin-inline: auto; }
+.kicker { display: inline-block; background: var(--wash); color: var(--accent); padding: .12rem .5rem; font-size: .8rem; font-weight: 700; }
+.display-title { margin: .5rem 0 .85rem; font: 700 clamp(2rem, 3.7vw, 3.25rem)/1.22 var(--font); letter-spacing: -.055em; text-wrap: balance; }
+.story-link { color: var(--ink); text-decoration: none; }
+.story-link:hover, .story-link:focus-visible { color: var(--accent); text-decoration: underline; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 2.03; object-fit: cover; object-position: center 52%; }
+figcaption, .meta { font-size: .84rem; color: var(--muted); }
+.cover figcaption { padding-top: .25rem; text-align: right; }
+.feature .summary { max-width: 44rem; margin: .45rem 0 .8rem; color: var(--muted); }
+.read { display: inline-block; font-size: .9rem; font-weight: 700; }
+.archive { margin-top: 2.6rem; padding-top: .65rem; border-top: 2px solid var(--ink); }
+.archive h2 { font-size: 1.38rem; }
+.cards { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.cards li { padding: .95rem 1.1rem; background: #f5f6f5; }
+.cards li:nth-child(3n + 1) { background: var(--wash); }
+.cards li:nth-child(3n + 2) { background: #f2eff7; }
+.cards h3 { font-size: clamp(1.03rem, 1.7vw, 1.3rem); line-height: 1.45; margin: .25rem 0 .5rem; }
+.article-header .meta { margin-bottom: 1.2rem; }
+.prose { max-width: 43rem; margin: 1.2rem auto 0; font-size: 1.07rem; line-height: 1.85; }
+.prose .lead { font-size: 1.15em; font-weight: 700; }
+.prose h2 { margin-top: 1.35em; line-height: 1.45; font-size: 1.35em; letter-spacing: -.035em; }
+.prose p { margin: .65em 0; }
+.prose figure { margin-block: 1.5rem; }
+.prose object { width: 100%; height: auto; display: block; }
+.prose ul { margin: .3rem 0; padding-left: 1.25rem; }
+.prose li { margin-block: .3rem; }
+.references { margin-block: .55rem .85rem; font-size: .87rem; }
+.references summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 48rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 32rem) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cover img { aspect-ratio: 1.56; }
+}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html">동네일보</a>
+      <nav aria-label="기사 탐색"><a href="index.html#articles">기획기사 목록</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<article class="feature">
+  <p class="kicker">대표 기획</p>
+  <h1 class="display-title"><a class="story-link" href="articles/seoul-plaza-skating.html">서울광장 스케이트장 18일 개장…1시간 1,000원, 금·토는 자정 넘어까지</a></h1>
+  <figure class="cover">
+  <img src="images/seoul-skating.png" width="1672" height="941" alt="해 질 무렵 서울광장 스케이트를 타는 사람들을 그린 일러스트">
+  <figcaption>AI 생성 일러스트</figcaption>
+</figure>
+  <p class="summary">서울광장 스케이트장이 2026년 12월 18일부터 2027년 2월 9일까지 운영될 예정이다.</p>
+  <a class="read" href="articles/seoul-plaza-skating.html">기사 읽기 →</a>
+</article>
+<section class="archive" id="articles" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">기획기사</h2>
+  <ul class="cards" role="list"><li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/seoul-seven-speed-bikes.html">언덕길 따릉이 7단으로…서울 30곳서 300대 시범 운영</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/seoul-construction-costs.html">서울시 대형공사 총사업비 관리 시범 도입…10% 증액 심의 추진, 사업별 내역 공개는 미정</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/seoul-kalguksu.html">서울시·풀무원 ‘서울칼국수’ 15일 출시…4개입 5,450원</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/seoul-station-square.html">서울역 광장 두 배 추진, 노량진~한강 525m 보행로는 언제 열리나</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/galaxy-cloud-gallery.html">갤럭시 사진 원본은 구글에, 폰엔 썸네일…무료 15GB는 지메일과 공유</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/yeongdeungpo-housing.html">영등포 쪽방촌 846호 공급 계획…이주 기다리는 48명, 임시거처 입주 목표는 내년 6월</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/green-climate-fund-recruitment.html">녹색기후기금, 한국 청년 초급전문가 5명 첫 선발…재무·대외협력도 맡는다</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/local-delivery-apps.html">2027년 상생배달앱 예산 1,240억 원 확정…우리 동네 쿠폰은 언제, 얼마?</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/youth-drug-treatment.html">마약류 치료 거점 13곳으로 확대 추진…청소년 첫 진료는 어디서</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-15">2026.12.15</time></p>
+  <h3><a class="story-link" href="articles/concert-ticket-scalping.html">청와대, 연말 콘서트 암표 집중 단속 예고…신고한 표는 다시 풀릴까</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-14">2026.12.14</time></p>
+  <h3><a class="story-link" href="articles/galaxy-giving.html">갤럭시 광고 기부에 삼성도 같은 금액…한국서 광고 한 편 적립액은 확인 안 돼</a></h3>
+</li>
+<li>
+  <p class="meta"><time datetime="2026-12-14">2026.12.14</time></p>
+  <h3><a class="story-link" href="articles/seoul-plaza-skating.html">서울광장 스케이트장 18일 개장…1시간 1,000원, 금·토는 자정 넘어까지</a></h3>
+</li></ul>
+</section>
+  </main>
+</body>
+</html>

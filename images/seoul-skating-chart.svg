@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" role="img"><style>/* 부크크 명조 © (주)부크크 · https://noonnu.cc/font_page/1084 */
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+text { font-family: BookkMyungjo, "Noto Serif CJK KR", Batang, serif; }</style><title>서울광장 스케이트장 두 시즌 공표 운영 기간</title><rect width="680" height="240" rx="18" fill="#edf4ed"/><g font-family="Noto Sans CJK KR, sans-serif" fill="#153e30"><text x="25" y="39" font-size="24" font-weight="bold">서울광장 스케이트장 두 시즌 공표 운영 기간</text><text x="25" y="75" font-size="17">2025년 12월 19일~2026년 2월 8일</text><rect x="25" y="84" width="462.22" height="26" rx="4" fill="#23664b"/><text x="501.22" y="104" font-size="20">52 일</text><text x="25" y="156" font-size="17">2026년 12월 18일~2027년 2월 9일</text><rect x="25" y="165" width="480.00" height="26" rx="4" fill="#23664b"/><text x="519.00" y="185" font-size="20">54 일</text></g></svg>
