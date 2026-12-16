@@ -1,0 +1,308 @@
+{
+  "title": "서울광장 스케이트장 18일 개장…1시간 1,000원, 금·토는 자정 넘어까지",
+  "source": "https://soo.gltr-ous.us/articles/seoul-plaza-skating.html",
+  "cards": [
+    {
+      "id": "874a8aae-626f-4062-9a27-2f7c54a510ff",
+      "background": "#081a2b",
+      "layers": [
+        {
+          "id": "8080575b-fd29-489d-91b3-82bb64c71de7",
+          "kind": "image",
+          "asset": "cover.png",
+          "shade": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "1c1c104e-88b5-49b7-85de-08a0966fcd6e",
+          "kind": "text",
+          "text": "동네일보",
+          "x": 76,
+          "y": 72,
+          "w": 928,
+          "h": 99,
+          "size": 36,
+          "font": "bookk",
+          "color": "#d8f2eb",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "29b59b97-6cb4-4adf-bb58-95ab91d5ec7e",
+          "kind": "text",
+          "text": "서울광장\n스케이트장",
+          "x": 72,
+          "y": 179,
+          "w": 936,
+          "h": 1091,
+          "size": 112,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "92adabd9-ba55-4097-b257-39fd3b7b856b",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1278,
+          "w": 928,
+          "h": 64,
+          "size": 27,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "31d96151-3306-47fc-beac-e492a310d5d0",
+      "background": "#081a2b",
+      "layers": [
+        {
+          "id": "9a4c3890-a16d-4632-97cc-1e1e0ee90d2b",
+          "kind": "image",
+          "asset": "season.png",
+          "shade": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "f0371406-f858-4ac3-8d7a-63edaf0f48ac",
+          "kind": "text",
+          "text": "운영 일정",
+          "x": 76,
+          "y": 74,
+          "w": 928,
+          "h": 71,
+          "size": 36,
+          "font": "bookk",
+          "color": "#d8f2eb",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "84e2e913-60b8-4e0d-8a49-4ce6c558a8d4",
+          "kind": "text",
+          "text": "12월 18일\n문을 열어요",
+          "x": 134,
+          "y": 153,
+          "w": 860,
+          "h": 257,
+          "size": 82,
+          "font": "bookk",
+          "color": "#c7f4df",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "2f8b0fb7-a2a2-4baa-af45-b8010f71d527",
+          "kind": "text",
+          "text": "2026년 12월 18일~2027년 2월 9일\n운영 예정",
+          "x": 76,
+          "y": 418,
+          "w": 928,
+          "h": 852,
+          "size": 40,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "ffe546b1-e58e-483b-b55f-ef640ce2e7b8",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1278,
+          "w": 928,
+          "h": 64,
+          "size": 27,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "66875766-4ba5-4ffa-a626-01c1c2c816ca",
+      "background": "#081a2b",
+      "layers": [
+        {
+          "id": "2e6e50c5-b52f-4be1-8617-68ef4fd7fe75",
+          "kind": "image",
+          "asset": "rental.png",
+          "shade": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "4ef28337-49fb-4388-9198-49ebd0ea47f4",
+          "kind": "text",
+          "text": "이용 요금",
+          "x": 76,
+          "y": 74,
+          "w": 928,
+          "h": 87,
+          "size": 36,
+          "font": "bookk",
+          "color": "#d8f2eb",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "0428e7cb-23b7-4489-9c56-b0d27658ba44",
+          "kind": "text",
+          "text": "1시간\n1000원",
+          "x": 76,
+          "y": 169,
+          "w": 928,
+          "h": 243,
+          "size": 99,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "8afacef0-d0c8-42b6-bb84-eb662c236445",
+          "kind": "text",
+          "text": "1인 기준\n스케이트화·헬멧 대여 포함",
+          "x": 76,
+          "y": 420,
+          "w": 928,
+          "h": 850,
+          "size": 43,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "c1920903-985b-4bd1-9661-be4749589b3f",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1278,
+          "w": 928,
+          "h": 64,
+          "size": 27,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "975824e4-f98e-40fd-a65f-4483d5b79207",
+      "background": "#081a2b",
+      "layers": [
+        {
+          "id": "a5a83c32-2faf-44a7-b0e9-8814f5d631b4",
+          "kind": "image",
+          "asset": "night.png",
+          "shade": true,
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "id": "a1105dd6-fddc-49a5-8cdd-182415de7d45",
+          "kind": "text",
+          "text": "금·토 야간 운영",
+          "x": 76,
+          "y": 74,
+          "w": 928,
+          "h": 101,
+          "size": 36,
+          "font": "bookk",
+          "color": "#d8f2eb",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "83b4ee71-a34a-4ab5-aca8-46910de38308",
+          "kind": "text",
+          "text": "다음 날\n0시 30분까지",
+          "x": 76,
+          "y": 183,
+          "w": 928,
+          "h": 215,
+          "size": 87,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "f7498628-f8ed-447e-9f9b-9231da989443",
+          "kind": "text",
+          "text": "금요일과 토요일에 연장 운영 예정",
+          "x": 76,
+          "y": 406,
+          "w": 928,
+          "h": 704,
+          "size": 40,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "b5a2ffc0-a16b-4ac6-9ff8-8e78fb47a639",
+          "kind": "text",
+          "text": "서울광장 스케이트장 18일 개장…\n1시간 1,000원, 금·토는 자정 넘어까지",
+          "x": 76,
+          "y": 1118,
+          "w": 928,
+          "h": 78,
+          "size": 30,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "5b285163-b2cf-4b4d-8bc4-59b21551a5a4",
+          "kind": "text",
+          "text": "https://soo.gltr-ous.us/articles/seoul-plaza-skating.html",
+          "x": 76,
+          "y": 1204,
+          "w": 928,
+          "h": 66,
+          "size": 26,
+          "font": "bookk",
+          "color": "#d8f2eb",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "1aa47a6a-58dd-44d1-b011-678f58af4dc8",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1278,
+          "w": 928,
+          "h": 64,
+          "size": 27,
+          "font": "bookk",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "right"
+        }
+      ]
+    }
+  ]
+}

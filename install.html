@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c6149">
+  <link rel="icon" href="images/app-icon-192.png" type="image/png">
+  <title>앱 설치 안내 | 동네일보</title>
+  <style>
+    /* 부크크 명조 © (주)부크크 */
+    @font-face {
+      font-family: BookkMyungjo;
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: BookkMyungjo;
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #181b1a;
+      --muted: #505853;
+      --line: #dfe3df;
+      --accent: #2c6149;
+      --wash: #edf3eb;
+      --font: BookkMyungjo, "Noto Serif KR", "Noto Serif CJK KR", Batang, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.7 var(--font); }
+    h1, h2, p, figure { margin: 0; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(100% - 2 * clamp(1rem, 5vw, 3rem), 62rem); margin-inline: auto; }
+    .masthead { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+    .brand { color: var(--ink); font-size: 1.9rem; font-weight: 700; letter-spacing: -.07em; text-decoration: none; }
+    .guide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+      grid-template-areas: "intro qr" "steps steps";
+      gap: clamp(1.4rem, 4vw, 3.4rem);
+      align-items: center;
+      padding-block: clamp(1.8rem, 5vw, 4.2rem);
+    }
+    .intro { grid-area: intro; }
+    h1 { font-size: clamp(2rem, 5.2vw, 3.6rem); line-height: 1.25; letter-spacing: -.055em; word-break: keep-all; text-wrap: balance; }
+    .intro p { max-width: 32rem; margin-block: .7rem 1.45rem; color: var(--muted); word-break: keep-all; }
+    .open-app { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.2rem; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+    .open-app:hover { background: #214b38; }
+    .qr { grid-area: qr; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); background: var(--wash); text-align: center; }
+    .qr img { display: block; width: min(100%, 12rem); height: auto; margin-inline: auto; }
+    .qr figcaption { margin-top: .65rem; font-size: .88rem; color: var(--muted); word-break: keep-all; }
+    .platforms { grid-area: steps; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: start; }
+    .platform { padding: 1rem 1.15rem; border: 1px solid var(--line); border-top: 2px solid var(--accent); }
+    .platform h2 { font-size: 1.3rem; letter-spacing: -.035em; }
+    .platform ol { margin: .5rem 0 0; padding-inline-start: 1.4rem; }
+    .platform li + li { margin-top: .3rem; }
+    @media (max-width: 43rem) {
+      .guide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "steps" "qr"; }
+      .platforms { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap"><a class="brand" href="https://soo.gltr-ous.us/">동네일보</a></div>
+  </header>
+  <main class="wrap guide">
+    <section class="intro">
+      <h1>동네일보 앱 설치 안내</h1>
+      <p>휴대전화에서 동네일보를 열고 홈 화면에 추가하세요.</p>
+      <a class="open-app" href="https://soo.gltr-ous.us/">앱 열기</a>
+    </section>
+    <div class="platforms">
+      <section class="platform">
+        <h2>아이폰</h2>
+        <ol>
+          <li>Safari에서 동네일보 홈페이지를 엽니다.</li>
+          <li><strong>공유</strong>를 누르고 <strong>홈 화면에 추가</strong>를 선택합니다.</li>
+          <li><strong>웹 앱으로 열기</strong>를 켜고 <strong>추가</strong>를 누릅니다.</li>
+        </ol>
+      </section>
+      <section class="platform">
+        <h2>안드로이드</h2>
+        <ol>
+          <li>Chrome에서 동네일보 홈페이지를 엽니다.</li>
+          <li><strong>더보기</strong>를 누르고 <strong>설치 및 바로가기 만들기</strong>를 선택합니다.</li>
+          <li><strong>설치</strong>를 누릅니다.</li>
+        </ol>
+      </section>
+    </div>
+    <figure class="qr">
+      <img src="images/install-qr.png" width="480" height="480" alt="동네일보 설치 안내 페이지로 연결되는 QR 코드">
+      <figcaption>휴대전화 카메라로 QR 코드를 스캔하세요.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

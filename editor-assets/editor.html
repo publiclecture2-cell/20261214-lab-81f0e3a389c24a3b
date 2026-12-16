@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드뉴스 편집기 | 동네일보 관리자</title>
+<link rel="stylesheet" href="/editor-assets/bookk.css">
+<link rel="stylesheet" href="/editor-assets/editor.css">
+<script type="module" src="/editor-assets/editor.js"></script>
+</head>
+<body>
+<header class="site-head"><a href="/">동네일보</a><form method="post" action="/admin/logout"><button>로그아웃</button></form></header>
+<main class="app">
+  <div class="heading">
+    <div><h1>카드뉴스 편집기</h1><p>인스타그램 피드 · 1080×1350px</p></div>
+    <div class="buttons"><button id="undo" disabled>되돌리기</button><button id="save" class="primary">저장</button></div>
+  </div>
+  <section class="projects" aria-label="카드뉴스 작업">
+    <div class="buttons">
+      <button id="new">새 카드 4장</button>
+      <button id="import">서울광장 카드뉴스 불러오기</button>
+      <label><span class="sr-only">저장된 카드뉴스</span><select id="projects"><option value="">저장된 카드뉴스</option></select></label>
+      <button id="open">열기</button>
+      <button id="delete" disabled>삭제</button>
+    </div>
+    <div class="metadata">
+      <label>기사 제목<input id="title" maxlength="200" placeholder="기사 제목을 입력하세요"></label>
+      <label>원문 주소<input id="source" type="url" maxlength="1500" placeholder="https://"></label>
+    </div>
+  </section>
+  <div class="work">
+    <section class="preview" aria-label="카드 미리보기">
+      <nav id="pages" aria-label="카드 선택"></nav>
+      <div class="viewport" id="viewport">
+        <canvas id="canvas" width="1080" height="1350" aria-label="인스타그램 피드 카드 미리보기"></canvas>
+        <div id="overlay" class="overlay"></div>
+      </div>
+      <div class="preview-actions buttons">
+        <button id="earlier">앞으로 이동</button><button id="later">뒤로 이동</button>
+        <button id="download" class="primary">현재 카드 PNG</button>
+      </div>
+    </section>
+    <aside class="tools" aria-label="카드 편집">
+      <div class="tool-head"><h2>카드 편집</h2><label class="background-color">배경색<input type="color" id="background"></label></div>
+      <div class="buttons">
+        <button id="add-title">제목 추가</button><button id="add-text">본문 추가</button><button id="add-image">이미지 올리기</button>
+      </div>
+      <input type="file" id="upload" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="hint">미리보기에서 상자를 끌어 옮기고 오른쪽 아래 손잡이로 크기를 조절하세요.</p>
+      <label>상자 선택<select id="layers"></select></label>
+      <fieldset id="text-options" hidden>
+        <legend>글자 스타일</legend>
+        <label>문구<textarea id="text" rows="4" maxlength="1400"></textarea></label>
+        <div class="grid">
+          <label>글꼴<select id="font"><option value="bookk">부크크 명조</option><option value="sans">고딕</option><option value="mono">고정폭</option></select></label>
+          <label>글자 크기<input id="size" type="number" min="18" max="240" required></label>
+          <label>글자색<input id="color" type="color"></label>
+          <label>굵기<select id="weight"><option value="400">보통</option><option value="700">굵게</option></select></label>
+          <label>정렬<select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+        </div>
+      </fieldset>
+      <div class="buttons">
+        <button id="replace" hidden>이미지 교체</button><button id="remove" hidden>상자 삭제</button>
+      </div>
+      <details class="flattened">
+        <summary>PNG 파일로 작업하기</summary>
+        <p>빈 카드에 PNG를 올리면 원본 전체가 먼저 보입니다. 그 위에 제목·본문이나 이미지를 올릴 수 있습니다. PNG에 이미 합쳐진 문구를 고치려면 편집 가능한 원본을 불러오거나, 빈 카드에 배경을 올리고 문구를 다시 입력하세요.</p>
+      </details>
+      <output id="status" role="status">작업을 불러오는 중입니다.</output>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

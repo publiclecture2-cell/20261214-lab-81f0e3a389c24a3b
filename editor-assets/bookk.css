@@ -1,0 +1,22 @@
+/* 부크크 명조 © (주)부크크 · https://noonnu.cc/font_page/1084 */
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("BookkMyungjo-Lt.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: BookkMyungjo;
+  src: url("BookkMyungjo-Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bookk: BookkMyungjo, "Noto Serif KR", "Noto Serif CJK KR", Batang, serif;
+}
+
+svg text {
+  font-family: var(--bookk);
+}
