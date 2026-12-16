@@ -7,7 +7,7 @@ import secrets
 import sqlite3
 import time
 from contextlib import closing
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 from mimetypes import guess_type
 from pathlib import Path
 from struct import unpack
@@ -17,6 +17,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "newsroom-public" / "editor-assets"
 DATA = ROOT / ".newsroom-card-data"
+DATABASE = DATA / "cards.sqlite3"
 API = "/api/card-admin"
 ID = r"[a-f0-9-]{36}"
 DECK = re.compile(rf"/decks/({ID})")
@@ -60,6 +61,9 @@ def asset(handler, name, denied=False):
         respond(handler, {"error": "파일을 찾을 수 없습니다."}, 404)
         return
     body = path.read_bytes()
+    if name == "editor.html":
+        links = '<a href="/#draft-heading">기사 초안</a> <a href="/#sources-view">취재 출처</a>'
+        body = body.replace(b"<!--preview-drafts-->", links.encode())
     if denied:
         body = body.replace(b"<!--login-status-->", '<p role="alert">비밀번호를 확인해 주세요.</p>'.encode())
     send(handler, 401 if denied else 200, body, guess_type(path)[0] or "application/octet-stream")
@@ -69,13 +73,33 @@ def current_session(handler, db):
     try:
         cookie = SimpleCookie(handler.headers.get("Cookie", ""))
         token = cookie["dongne_admin"].value
-    except (KeyError, ValueError):
+    except (CookieError, KeyError, ValueError):
         return None
     if not re.fullmatch(r"[a-f0-9]{64}", token):
         return None
     key = checksum(token)
     row = db.execute("SELECT 1 FROM admin_sessions WHERE token_hash=? AND expires>?", (key, int(time.time()))).fetchone()
     return key if row else None
+
+
+def authenticated(handler):
+    if "dongne_admin=" not in handler.headers.get("Cookie", "") or not DATABASE.is_file():
+        return False
+    try:
+        with closing(sqlite3.connect(DATABASE)) as db:
+            return current_session(handler, db) is not None
+    except sqlite3.Error:
+        return False
+
+
+def require_session(handler):
+    if handler.command not in ("GET", "HEAD") and handler.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+        respond(handler, {"error": "이 주소에서 요청을 다시 시도해 주세요."}, 403)
+        return False
+    if not authenticated(handler):
+        respond(handler, {"error": "관리자 로그인이 필요합니다."}, 401)
+        return False
+    return True
 
 
 def redirect(handler, value, age):
@@ -225,7 +249,7 @@ def dispatch(handler, path):
         return True
     try:
         DATA.mkdir(mode=0o700, exist_ok=True)
-        with closing(sqlite3.connect(DATA/"cards.sqlite3")) as db:
+        with closing(sqlite3.connect(DATABASE)) as db:
             db.row_factory = sqlite3.Row
             db.executescript((ROOT/"card-admin/schema.sql").read_text())
             if method == "POST" and path == "/admin/login":

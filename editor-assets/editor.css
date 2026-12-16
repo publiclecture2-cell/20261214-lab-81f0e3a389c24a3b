@@ -16,7 +16,9 @@ label {display:grid;gap:.25rem;font-size:.88rem;font-weight:650}
 label > :is(input,select,textarea) {font-weight:400}
 :focus-visible {outline:2px solid #246452;outline-offset:3px}
 .site-head {border-bottom:1px solid var(--line);padding:.65rem max(1rem,calc((100% - 73rem)/2));display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.site-head a {font:700 1.65rem var(--bookk);text-decoration:none;color:var(--ink)}
+.site-head .site-brand {font:700 1.65rem var(--bookk);text-decoration:none;color:var(--ink)}
+.site-head,.manager-links {flex-wrap:wrap}
+.manager-links {display:flex;align-items:center;gap:.7rem;font-size:.88rem}
 .app {max-width:75rem;padding:1.35rem 1rem 3rem;margin:auto}
 .heading,.tool-head {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
 h1,h2,p,form {margin:0}

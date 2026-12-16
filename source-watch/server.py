@@ -147,6 +147,8 @@ class Newsroom(BaseHTTPRequestHandler):
         if path != "/api/planning":
             self.send_error(404)
             return
+        if not admin_cards.require_session(self):
+            return
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if self.headers.get_content_type() != "application/json" or not 0 < size <= 4096:
@@ -164,11 +166,14 @@ class Newsroom(BaseHTTPRequestHandler):
         if admin_cards.dispatch(self, path):
             return
         if path == card_news.API:
-            self.save_card_news()
+            if admin_cards.require_session(self):
+                self.save_card_news()
             return
         draft_id = path.removeprefix(prefix)
         if not path.startswith(prefix) or not planning.ID.fullmatch(draft_id):
             self.json_response({"error": "초안을 찾을 수 없습니다."}, status=404)
+            return
+        if not admin_cards.require_session(self):
             return
         try:
             request, uploads = draft_media.read_edit(self.headers, self.rfile)
@@ -260,6 +265,8 @@ class Newsroom(BaseHTTPRequestHandler):
         if (len(parts) != 4 or parts[1] != "draft-media" or not planning.ID.fullmatch(parts[2])
                 or not draft_media.MEDIA_FILE.fullmatch(parts[3])):
             self.send_error(404)
+            return
+        if not admin_cards.require_session(self):
             return
         _, _, draft_id, filename = parts
         try:
@@ -354,7 +361,8 @@ class Newsroom(BaseHTTPRequestHandler):
             self.serve_draft_media(path)
         elif path == "/api/planning":
             jobs = planning.get_jobs()
-            self.json_response({"jobs": jobs, "articles": [
+            administrator = admin_cards.authenticated(self)
+            self.json_response({"administrator": administrator, "jobs": jobs if administrator else [], "articles": [
                 planning.load(planning.ARTICLES / job["id"] / "article.json")
                 for job in jobs if job["status"] == "done"
             ]})
@@ -368,6 +376,8 @@ class Newsroom(BaseHTTPRequestHandler):
                     return
             self.send_error(404)
         elif path == "/api/drafts":
+            if not admin_cards.require_session(self):
+                return
             try:
                 drafts = []
                 for draft_file in DRAFTS.glob("*.json"):
@@ -385,9 +395,13 @@ class Newsroom(BaseHTTPRequestHandler):
                     live_items = [row for row in read_log(ROOT) if row.get("practice") is not True]
                     state["newItems"] = live_items[-50:][::-1]
                 state["nextRun"] = next_check(datetime.now(SEOUL)).isoformat()
-                for sources in state["groups"].values():
-                    for source in sources.values():
-                        source.pop("seen", None)
+                state["administrator"] = admin_cards.authenticated(self)
+                if state["administrator"]:
+                    for sources in state["groups"].values():
+                        for source in sources.values():
+                            source.pop("seen", None)
+                else:
+                    state["groups"] = {}
                 self.respond("application/json; charset=utf-8",
                              json.dumps(state, ensure_ascii=False).encode())
             except (OSError, ValueError):

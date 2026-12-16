@@ -9,7 +9,15 @@
 <script type="module" src="/editor-assets/editor.js"></script>
 </head>
 <body>
-<header class="site-head"><a href="/">동네일보</a><form method="post" action="/admin/logout"><button>로그아웃</button></form></header>
+<header class="site-head">
+  <a class="site-brand" href="/">동네일보</a>
+  <nav class="manager-links" aria-label="관리자 메뉴">
+    <strong>관리자 메뉴</strong>
+    <!--preview-drafts-->
+    <a href="/admin" aria-current="page">카드뉴스 관리자</a>
+    <form method="post" action="/admin/logout"><button>로그아웃</button></form>
+  </nav>
+</header>
 <main class="app">
   <div class="heading">
     <div><h1>카드뉴스 편집기</h1><p>인스타그램 피드 · 1080×1350px</p></div>

@@ -90,6 +90,11 @@
     .article-nav { display: flex; flex-wrap: wrap; gap: .15rem 1.4rem; padding-top: .65rem; }
     .article-nav a { color: var(--muted); font-size: .82rem; font-weight: 700; text-decoration: none; }
     .article-nav a:hover, .article-nav a:focus-visible { color: var(--accent); text-decoration: underline; }
+    .admin-nav { position: relative; align-items: center; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+    .admin-nav strong { color: var(--accent); font-size: .82rem; }
+    .admin-nav .popover-control { position: static; flex: none; }
+    .admin-nav .popover-toggle { padding: .25rem .5rem; min-height: 2rem; font-size: .82rem; }
+    .admin-nav .masthead-popover { inset-inline: 0 auto; width: min(28rem, 100%); }
     .utility {
       padding-block: .62rem;
       border-bottom: 1px solid var(--line);
@@ -239,14 +244,6 @@
             <ul class="popover-list" id="new" role="list"></ul>
           </section>
         </div>
-        <div class="popover-control">
-          <button type="button" class="popover-toggle" id="sources-toggle" aria-expanded="false" aria-controls="sources-view">취재 출처</button>
-          <section class="masthead-popover" id="sources-view" aria-labelledby="sources-heading" hidden>
-            <div class="popover-heading"><h2 id="sources-heading">취재 출처</h2></div>
-            <p class="meta" id="sources-status" role="status">출처 목록을 불러오는 중입니다.</p>
-            <div id="groups"></div>
-          </section>
-        </div>
         <a class="install-link" href="install.html">앱 설치 안내</a>
       </div>
     </div>
@@ -259,9 +256,22 @@
     <p id="notice" role="status">취재 기록을 불러오는 중입니다.</p>
     <div id="articles-view" tabindex="-1">
       <nav class="article-nav" aria-label="기사 바로가기">
-        <a href="#front">주요 기사</a><a href="#planning-heading">기획기사</a><a href="#draft-heading">기사 초안</a>
+        <a href="#front">주요 기사</a><a href="#planning-heading">기획기사</a>
         <a href="/card-news/seoul-plaza-skating/">서울광장 카드뉴스</a>
+        <a id="admin-login" href="/admin">관리자 로그인</a>
+      </nav>
+      <nav class="article-nav admin-nav" id="admin-menu" aria-label="관리자 메뉴" hidden>
+        <strong>관리자 메뉴</strong>
+        <a href="#draft-heading">기사 초안</a>
         <a href="/admin">카드뉴스 관리자</a>
+        <div class="popover-control">
+          <button type="button" class="popover-toggle" id="sources-toggle" aria-expanded="false" aria-controls="sources-view">취재 출처</button>
+          <section class="masthead-popover" id="sources-view" aria-labelledby="sources-heading" hidden>
+            <div class="popover-heading"><h2 id="sources-heading">취재 출처</h2></div>
+            <p class="meta" id="sources-status" role="status">출처 목록을 불러오는 중입니다.</p>
+            <div id="groups"></div>
+          </section>
+        </div>
       </nav>
       <section class="edition" id="front" aria-labelledby="edition-heading" hidden>
         <h2 class="edition-heading" id="edition-heading">주요 기사</h2>
@@ -278,7 +288,7 @@
         </div>
         <div id="planning"></div>
       </section>
-      <section class="panel" aria-labelledby="draft-heading">
+      <section class="panel" id="draft-panel" aria-labelledby="draft-heading" hidden>
         <div class="section-heading">
           <h2 id="draft-heading">기사 초안</h2>
           <p id="draft-status" class="meta" role="status">초안을 불러오는 중입니다.</p>
@@ -321,7 +331,7 @@
       const target = select(location.hash.slice(1));
       const popover = popovers.find(({panel}) => panel.contains(target));
       if (popover) {
-        showPopover(popover);
+        if (!popover.control.closest('[hidden]')) showPopover(popover);
         return;
       }
       const transferFocus = openPopover?.panel.contains(document.activeElement);
@@ -397,6 +407,7 @@
         const response = await fetch('/api/status');
         if (!response.ok) throw new Error();
         const state = await response.json();
+        showAdmin(state.administrator === true);
         select('last').textContent = timestamp(state.lastRun);
         select('next').textContent = timestamp(state.nextRun);
         select('notice').hidden = Boolean(state.lastRun);
@@ -406,8 +417,9 @@
         select('sources-status').textContent = '등록된 취재 출처가 없습니다.';
         select('new-status').hidden = state.newItems.length > 0;
         select('new-status').textContent = '아직 새로 기록한 글이 없습니다.';
-        if (lastRendered === state.lastRun && state.lastRun) return;
-        lastRendered = state.lastRun;
+        const rendered = JSON.stringify([state.lastRun, state.administrator]);
+        if (lastRendered === rendered && state.lastRun) return;
+        lastRendered = rendered;
         const panels = groups.map(([group, sources]) => {
           const panel = node('section', null, 'source-group');
           const list = node('ul', null, 'popover-list source-list');
@@ -438,6 +450,28 @@
     const draftCards = new Map();
     let editionDrafts = [];
     let draftsRequest = 0;
+    let administrator = false;
+    function showAdmin(enabled) {
+      if (administrator === enabled) return;
+      administrator = enabled;
+      select('admin-menu').hidden = !enabled;
+      select('admin-login').hidden = enabled;
+      select('draft-panel').hidden = !enabled;
+      if (enabled) {
+        refreshDrafts();
+        const target = select(location.hash.slice(1));
+        if (select('sources-view').contains(target)) showLocation();
+        if (target === select('draft-heading')) target.scrollIntoView();
+      } else {
+        if (openPopover?.panel === select('sources-view')) showPopover();
+        select('groups').replaceChildren();
+        draftsRequest++;
+        editionDrafts = [];
+        draftCards.clear();
+        select('drafts').replaceChildren();
+        renderEdition();
+      }
+    }
     function replaceDraftCard(draft, previous) {
       const card = draftCard(draft);
       card.querySelector('details').open = previous.querySelector('details').open;
@@ -648,9 +682,14 @@
       return card;
     }
     async function refreshDrafts() {
+      if (!administrator) return;
       const request = ++draftsRequest;
       try {
         const response = await fetch('/api/drafts');
+        if (response.status === 401) {
+          showAdmin(false);
+          return;
+        }
         if (!response.ok) throw new Error();
         const drafts = await response.json();
         if (request !== draftsRequest) return;
@@ -851,12 +890,13 @@
         const data = await response.json();
         planningJobs = data.jobs;
         planningArticles = data.articles;
+        showAdmin(data.administrator === true);
         renderEdition();
         const running = data.jobs.filter(job => job.status === 'queued' || job.status === 'running');
         select('planning-status').textContent = running.length ? `취재 중 ${running.length}건` :
           data.articles.length ? `${data.articles.length}편` : '아직 저장된 기획기사가 없습니다.';
         updatePlanningLinks();
-        const signature = JSON.stringify(data.jobs.map(job => [job.id, job.status]));
+        const signature = JSON.stringify([data.articles.map(article => article.id), data.jobs.map(job => [job.id, job.status])]);
         if (planningSignature === signature) return;
         planningSignature = signature;
         const opened = new Set([...select('planning').querySelectorAll('details[open]')].map(detail => detail.id));
@@ -877,7 +917,6 @@
     refreshPlanning();
     setInterval(refreshPlanning, 2500);
     refresh();
-    refreshDrafts();
     setInterval(refresh, 15000);
     setInterval(refreshDrafts, 5000);
   </script>
